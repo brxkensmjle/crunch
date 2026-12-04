@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRASA & CRUNCH — Smash Burger & Street Food Artigianale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="top-ticker">
+    <span>🔥 SMASH BURGER COTTI SU PIASTRA IN GHISA A 260°C</span>
+    <span>•</span>
+    <span>CODICE SCONTO PRIMO ORDINE: <strong>BRASA10</strong> (-10%)</span>
+    <span>•</span>
+    <span>OPZIONI SENZA GLUTINE E SENZA LATTOSIO SEMPRE DISPONIBILI</span>
+  </div>
+
+  <header class="navbar">
+    <a href="#" class="brand" data-nav="home">
+      <span class="brand-badge">B&C</span>
+      <span>BRASA & CRUNCH</span>
+    </a>
+
+    <nav class="nav-links" id="main-nav">
+      <button class="nav-btn active" data-nav="home">Home</button>
+      <button class="nav-btn" data-nav="menu">Menu & Ordina</button>
+      <button class="nav-btn" data-nav="catena">La Catena & Sedi</button>
+      <button class="nav-btn" id="open-allergen-guide">Allergeni</button>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="live-status" id="live-status">
+        <span class="status-dot"></span>
+        <span id="status-text">Aperto ora</span>
+      </div>
+      <button class="cart-trigger" id="open-cart-btn">
+        <span>Carrello</span>
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAGINA 1: HOME -->
+    <section id="page-home" class="page-view active">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="pill-tag">DAL 2019 • 100% MANZO FROLLATO</span>
+          <h1>CROSTA CROCCANTE. CUORE SUCCOSO. ZERO COMPROMESSI.</h1>
+          <p>
+            Schiacciamo a mano tagli selezionati su piastra rovente per creare la reazione di Maillard perfetta, accompagnati da bun al burro artigianali e salse fatte in casa ogni mattina.
+          </p>
+          <div class="hero-cta-group">
+            <button class="btn-fire" data-nav="menu">Componi il tuo Ordine →</button>
+            <button class="btn-outline" data-nav="catena">Trova il Locale</button>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <strong>3 Sedi</strong>
+              <span>Milano, Roma, Napoli</span>
+            </div>
+            <div>
+              <strong>18 Min</strong>
+              <span>Tempo medio consegna</span>
+            </div>
+            <div>
+              <strong>14 Allergeni</strong>
+              <span>Tracciati su ogni piatto</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1100&q=85" alt="Double Smash Burger Brasa & Crunch" />
+          <div class="floating-card">
+            <span class="fc-label">PIÙ ORDINATO</span>
+            <strong>Double Brasa Smash</strong>
+            <span>Doppio patty, cheddar stagionato, cipolla caramellata — € 11,50</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">I CLASSICI DELLA CASA</span>
+            <h2>I Best Seller da Personalizzare</h2>
+          </div>
+          <button class="btn-outline" data-nav="menu">Vedi tutto il menu →</button>
+        </div>
+        <div class="products-grid" id="home-featured-grid"></div>
+      </div>
+
+      <div class="banner-strip">
+        <div class="container banner-inner">
+          <div>
+            <span class="eyebrow">TRASPARENZA TOTALE IN CUCINA</span>
+            <h2>Allergie o intolleranze? Personalizzi tutto tu.</h2>
+            <p>
+              Ogni panino e contorno può essere modificato rimuovendo salse o ingredienti base, sostituendo il pane con bun senza glutine certificato e verificando in tempo reale gli allergeni presenti.
+            </p>
+          </div>
+          <button class="btn-fire" id="banner-allergen-btn">Consulta Tabella Allergeni</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGINA 2: MENU & CUSTOMIZER -->
+    <section id="page-menu" class="page-view">
+      <div class="container section">
+        <div class="menu-header">
+          <div>
+            <span class="eyebrow">MENU COMPLETO</span>
+            <h1>Scegli, Personalizza, Ordina</h1>
+          </div>
+          <div class="diet-filters">
+            <label class="toggle-chip">
+              <input type="checkbox" id="filter-gf" />
+              <span>🌾 Senza Glutine</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="filter-lf" />
+              <span>🥛 Senza Lattosio</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="category-tabs" id="category-tabs">
+          <button class="cat-btn active" data-cat="all">Tutti i Prodotti</button>
+          <button class="cat-btn" data-cat="burger">Smash Burger</button>
+          <button class="cat-btn" data-cat="chicken">Pollo Croccante</button>
+          <button class="cat-btn" data-cat="sides">Contorni & Salse</button>
+          <button class="cat-btn" data-cat="drinks">Bevande & Dolci</button>
+        </div>
+
+        <div class="products-grid" id="menu-products-grid"></div>
+      </div>
+    </section>
+
+    <!-- PAGINA 3: LA CATENA, I LOCALI E LA MAPPA -->
+    <section id="page-catena" class="page-view">
+      <div class="container section">
+        <div class="chain-story">
+          <div class="story-text">
+            <span class="eyebrow">LA NOSTRA STORIA</span>
+            <h1>Nati in una cucina di 25 metri quadri, oggi punto di riferimento dello street food.</h1>
+            <p>
+              Brasa & Crunch nasce nel 2019 da un'idea semplice: portare la precisione della macelleria artigianale nel mondo del fast-casual. Nessun prodotto surgelato, macinatura fresca ogni mattina e cotture espresse davanti al cliente.
+            </p>
+            <div class="pillars-grid">
+              <div class="pillar">
+                <strong>01. Filiera Corta</strong>
+                <p>Carne da allevamenti italiani controllati e patate fresche tagliate a mano.</p>
+              </div>
+              <div class="pillar">
+                <strong>02. Cucina Aperta</strong>
+                <p>Prepariamo ogni ordine al momento su piastre dedicate per evitare contaminazioni.</p>
+              </div>
+            </div>
+          </div>
+          <div class="story-img">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80" alt="Interno locale Brasa & Crunch" />
+          </div>
+        </div>
+
+        <div class="locations-wrapper">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">I NOSTRI LOCALI</span>
+              <h2>Scegli la sede più vicina a te</h2>
+            </div>
+          </div>
+
+          <div class="locations-grid">
+            <div class="store-list" id="store-list">
+              <article class="store-card active" data-store="0">
+                <div class="store-top">
+                  <h3>Milano — Navigli</h3>
+                  <span class="store-badge">Flagship Store</span>
+                </div>
+                <p class="store-addr">Ripa di Porta Ticinese 45, 20143 Milano</p>
+                <p class="store-hours">Lun - Dom: 12:00 – 15:30 / 18:30 – 00:00</p>
+                <p class="store-feat">80 posti a sedere • Dehors esterno • Ritiro rapido</p>
+              </article>
+
+              <article class="store-card" data-store="1">
+                <div class="store-top">
+                  <h3>Roma — Trastevere</h3>
+                  <span class="store-badge">Aperto fino alle 01:00</span>
+                </div>
+                <p class="store-addr">Viale di Trastevere 112, 00153 Roma</p>
+                <p class="store-hours">Lun - Dom: 12:00 – 01:00 (Orario continuato)</p>
+                <p class="store-feat">Cucina a vista • Area senza glutine dedicata</p>
+              </article>
+
+              <article class="store-card" data-store="2">
+                <div class="store-top">
+                  <h3>Napoli — Chiaia</h3>
+                  <span class="store-badge">Nuova Apertura</span>
+                </div>
+                <p class="store-addr">Via Bisignano 28, 80121 Napoli</p>
+                <p class="store-hours">Lun - Dom: 12:00 – 15:30 / 19:00 – 00:30</p>
+                <p class="store-feat">Craft Beer Bar • Asporto e Delivery diretto</p>
+              </article>
+            </div>
+
+            <div class="map-box">
+              <iframe
+                id="store-map-frame"
+                title="Mappa Locale Brasa & Crunch"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=9.1680%2C45.4480%2C9.1820%2C45.4550&layer=mapnik&marker=45.4515%2C9.1750"
+                loading="lazy"
+              ></iframe>
+              <div class="map-caption">
+                <span id="selected-store-label">Stai visualizzando: Milano — Navigli (Ripa di Porta Ticinese 45)</span>
+                <button class="btn-fire small" data-nav="menu">Ordina da questa sede</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGINA 4: CHECKOUT & PAGAMENTO -->
+    <section id="page-checkout" class="page-view">
+      <div class="container section">
+        <button class="back-link" data-nav="menu">← Torna al Menu</button>
+        <h1 class="checkout-title">Completa il tuo Ordine</h1>
+
+        <div class="checkout-grid">
+          <form class="checkout-form" id="checkout-form">
+            <div class="form-block">
+              <h3>1. Modalità di ricezione</h3>
+              <div class="delivery-switch">
+                <label class="radio-card">
+                  <input type="radio" name="deliveryType" value="delivery" checked />
+                  <span>🛵 Consegna a Domicilio (+ € 2,50)</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="deliveryType" value="pickup" />
+                  <span>🛍️ Ritiro al Locale (Gratis)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <h3>2. Dati e Indirizzo</h3>
+              <div class="input-row">
+                <input type="text" id="cust-name" required placeholder="Nome e Cognome *" />
+                <input type="tel" id="cust-phone" required placeholder="Cellulare per aggiornamenti *" />
+              </div>
+              <div class="input-row" id="address-row">
+                <input type="text" id="cust-address" required placeholder="Via, Numero Civico, Città *" />
+                <input type="text" id="cust-notes" placeholder="Citofono / Note per il rider (es. allergie gravi)" />
+              </div>
+            </div>
+
+            <div class="form-block">
+              <h3>3. Metodo di Pagamento</h3>
+              <div class="payment-methods">
+                <label class="radio-card">
+                  <input type="radio" name="payMethod" value="card" checked />
+                  <span>💳 Carta di Credito / Debito</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="payMethod" value="wallet" />
+                  <span>📱 Apple Pay / Google Pay</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="payMethod" value="cash" />
+                  <span>💵 Contanti alla consegna</span>
+                </label>
+              </div>
+
+              <div class="card-details" id="card-details-box">
+                <input type="text" placeholder="Numero Carta (es. 4532 •••• •••• 8890)" maxlength="19" />
+                <div class="input-row">
+                  <input type="text" placeholder="Scadenza (MM/AA)" maxlength="5" />
+                  <input type="text" placeholder="CVV" maxlength="3" />
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-fire full-btn">Conferma e Paga Ora</button>
+          </form>
+
+          <aside class="order-summary-box">
+            <h3>Riepilogo Ordine</h3>
+            <div id="checkout-items-list" class="summary-items"></div>
+
+            <div class="promo-box">
+              <input type="text" id="promo-input" placeholder="Codice sconto (prova BRASA10)" />
+              <button type="button" id="apply-promo-btn" class="btn-outline small">Applica</button>
+            </div>
+            <p id="promo-msg" class="promo-msg"></p>
+
+            <div class="totals-list">
+              <div><span>Subtotale</span><span id="sum-subtotal">€ 0,00</span></div>
+              <div><span>Consegna</span><span id="sum-delivery">€ 2,50</span></div>
+              <div id="discount-row" class="hidden"><span>Sconto (10%)</span><span id="sum-discount">- € 0,00</span></div>
+              <div class="grand-total"><span>Totale da pagare</span><span id="sum-total">€ 0,00</span></div>
+            </div>
+          </aside>
+        </div>
+
+        <div id="order-confirmed-box" class="confirmed-card hidden">
+          <span class="pill-tag">ORDINE RICEVUTO IN CUCINA</span>
+          <h2>Grazie! La piastra è già rovente.</h2>
+          <p id="confirmed-summary-text"></p>
+          <button class="btn-fire" id="new-order-btn">Fai un nuovo ordine</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODALE PERSONALIZZAZIONE PRODOTTO -->
+  <div id="customizer-modal" class="modal hidden">
+    <div class="modal-overlay" id="close-customizer-bg"></div>
+    <div class="modal-window">
+      <button class="close-x" id="close-customizer">✕</button>
+      <div class="customizer-layout">
+        <div class="cust-left">
+          <img id="cust-img" src="" alt="" />
+          <div class="allergen-box">
+            <strong>⚠️ Allergeni presenti in questo piatto:</strong>
+            <p id="cust-allergens"></p>
+          </div>
+        </div>
+
+        <div class="cust-right">
+          <span class="eyebrow" id="cust-cat"></span>
+          <h2 id="cust-title"></h2>
+          <p class="cust-desc" id="cust-desc"></p>
+
+          <div class="cust-group" id="removable-group">
+            <h4>Rimuovi ingredienti base (Gratis)</h4>
+            <div class="options-list" id="removable-options"></div>
+          </div>
+
+          <div class="cust-group" id="extras-group">
+            <h4>Aggiungi Extra</h4>
+            <div class="options-list" id="extra-options"></div>
+          </div>
+
+          <div class="cust-group" id="spice-group">
+            <h4>Livello Piccantezza</h4>
+            <div class="spice-selector" id="spice-options">
+              <button type="button" class="spice-btn active" data-spice="Nessuno">Delicato</button>
+              <button type="button" class="spice-btn" data-spice="Medio 🌶️">Medio 🌶️</button>
+              <button type="button" class="spice-btn" data-spice="Fuoco 🌶️🌶️">Fuoco 🌶️🌶️</button>
+            </div>
+          </div>
+
+          <div class="cust-footer">
+            <div class="qty-control">
+              <button type="button" id="qty-minus">-</button>
+              <span id="cust-qty">1</span>
+              <button type="button" id="qty-plus">+</button>
+            </div>
+            <button type="button" class="btn-fire" id="confirm-add-cart">
+              Aggiungi • <span id="cust-total-price">€ 0,00</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE GUIDA ALLERGENI -->
+  <div id="allergen-modal" class="modal hidden">
+    <div class="modal-overlay" id="close-allergen-bg"></div>
+    <div class="modal-window small-modal">
+      <button class="close-x" id="close-allergen">✕</button>
+      <span class="eyebrow">REGOLAMENTO UE 1169/2011</span>
+      <h2>Guida Allergeni & Sicurezza Alimentare</h2>
+      <p class="modal-sub">
+        Tutti i nostri prodotti riportano l'elenco dettagliato degli allergeni nella scheda di personalizzazione.
+      </p>
+      <ul class="allergen-legend">
+        <li><strong>🌾 Glutine:</strong> Presente nei bun tradizionali e nelle panature croccanti. Disponibile bun senza glutine confezionato singolarmente (+ € 1,50).</li>
+        <li><strong>🥛 Lattosio:</stzrong> Presente in cheddar, salse allo yogurt e milkshake. Rimuovibile su richiesta.</li>
+        <li><strong>🥚 Uova:</strong> Presente nella maionese artigianale e nell'impasto dei bun brioche.</li>
+        <li><strong>🌰 Frutta a guscio / Sesamo:</strong> Semi di sesamo tostati sul pane classico; possibili tracce in cucina.</li>
+        <li><strong>🌿 Senape & Soia:</strong> Presenti nella salsa Brasa Special e nelle marinature.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CARRELLO LATERALE -->
+  <aside id="cart-drawer" class="drawer hidden">
+    <div class="drawer-overlay" id="close-cart-bg"></div>
+    <div class="drawer-content">
+      <div class="drawer-head">
+        <h3>Il tuo Vassoio</h3>
+        <button class="close-x static" id="close-cart">✕</button>
+      </div>
+      <div id="drawer-items" class="drawer-body"></div>
+      <div class="drawer-foot">
+        <div class="drawer-row">
+          <span>Totale Ordine</span>
+          <strong id="drawer-total">€ 0,00</strong>
+        </div>
+        <button class="btn-fire full-btn" id="go-checkout-btn">Vai al Pagamento →</button>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>BRASA & CRUNCH</strong>
+        <p>Smash Burger & Street Food Artigianale — Milano • Roma • Napoli</p>
+      </div>
+      <p>Concept Web App Interattiva • Portfolio Web Development</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
